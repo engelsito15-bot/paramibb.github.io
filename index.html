@@ -18,6 +18,16 @@ align-items:center;
 overflow:hidden;
 position:relative;
 }
+.fondo{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:-1;
+filter:brightness(0.6);
+}
 
 /* 💖 Corazones flotando */
 .heart{
@@ -104,6 +114,7 @@ font-size:1.5rem;
 </head>
 
 <body>
+<img src="foto.jpg" class="fondo">
 
 <div class="card">
 <h1>Gabriela ❤️</h1>
@@ -190,3 +201,4 @@ mensajeFinal.style.display="flex";
 
 </body>
 </html>
+
