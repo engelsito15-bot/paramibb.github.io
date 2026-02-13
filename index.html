@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Gabriela ❤️</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+
+body{
+height:100vh;
+background:linear-gradient(135deg,#ff9a9e,#fecfef);
+font-family: 'Segoe UI', sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+position:relative;
+}
+
+/* 💖 Corazones flotando */
+.heart{
+position:absolute;
+color:#ff4d6d;
+font-size:20px;
+animation:float 6s linear infinite;
+opacity:0.7;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh) scale(0.5);}
+100%{transform:translateY(-10vh) scale(1.5);opacity:0;}
+}
+
+.card{
+position:relative;
+background:white;
+padding:30px 25px;
+border-radius:25px;
+box-shadow:0 15px 40px rgba(255,0,100,0.3);
+width:90%;
+max-width:420px;
+text-align:center;
+z-index:2;
+}
+
+h1{
+color:#ff2e63;
+margin-bottom:10px;
+}
+
+#contador{
+margin:10px 0;
+font-weight:bold;
+color:#444;
+}
+
+.btn-container{
+margin-top:20px;
+position:relative;
+height:100px;
+}
+
+button{
+padding:15px 25px;
+font-size:1rem;
+border:none;
+border-radius:50px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+position:absolute;
+}
+
+#btn-si{
+background:#ff2e63;
+color:white;
+right:0;
+}
+
+#btn-no{
+background:#ccc;
+left:0;
+}
+
+#mensaje-final{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+color:white;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:5;
+text-align:center;
+font-size:1.5rem;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h1>Gabriela ❤️</h1>
+<p id="contador"></p>
+<p>¿Quieres ser mi San Valentín? 💍</p>
+
+<div class="btn-container">
+<button id="btn-no">NO 😢</button>
+<button id="btn-si">¡SÍ! 😍</button>
+</div>
+</div>
+
+<div id="mensaje-final">
+<h2>💍 Ahora oficialmente eres mía 😍</h2>
+<p>Te amo infinito ❤️</p>
+</div>
+
+<audio id="musica" loop>
+<source src="media-luna.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// 📅 Fecha inicio 5 junio 2024
+const fechaInicio = new Date("June 5, 2024 00:00:00").getTime();
+
+function actualizarContador(){
+const ahora = new Date().getTime();
+const diff = ahora - fechaInicio;
+
+const dias = Math.floor(diff / (1000*60*60*24));
+const horas = Math.floor((diff / (1000*60*60)) % 24);
+const minutos = Math.floor((diff / (1000*60)) % 60);
+const segundos = Math.floor((diff / 1000) % 60);
+
+document.getElementById("contador").innerText =
+`Juntos por 💖 ${dias} días, ${horas} horas, ${minutos} minutos y ${segundos} segundos`;
+}
+
+setInterval(actualizarContador,1000);
+actualizarContador();
+
+// 💘 Generar corazones
+function crearCorazon(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+15)+"px";
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+}
+setInterval(crearCorazon,300);
+
+// 🎵 Música (compatible con navegador)
+const musica=document.getElementById("musica");
+musica.volume=0.6;
+
+document.body.addEventListener("click",()=>{
+musica.play().catch(()=>{});
+},{once:true});
+
+// Botones
+const btnNo=document.getElementById("btn-no");
+const btnSi=document.getElementById("btn-si");
+const mensajeFinal=document.getElementById("mensaje-final");
+
+btnNo.addEventListener("mouseover",()=>{
+const ancho=window.innerWidth-100;
+const alto=window.innerHeight-50;
+btnNo.style.position="fixed";
+btnNo.style.left=Math.random()*ancho+"px";
+btnNo.style.top=Math.random()*alto+"px";
+});
+
+let escala=1;
+btnSi.addEventListener("click",()=>{
+escala+=1;
+btnSi.style.transform="scale("+escala+")";
+mensajeFinal.style.display="flex";
+});
+</script>
+
+</body>
+</html>
